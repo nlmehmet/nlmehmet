@@ -4,13 +4,15 @@
 
 Robotics and Artificial Intelligence associate degree student at Bursa Uludag University. I build and test simulation, numerical control, embedded communication and applied machine learning projects, with an emphasis on reproducibility and clear engineering evidence.
 
+[Portfolio website](https://nlmehmet.github.io/)
+
 ## Featured engineering projects
 
 | Project | Engineering focus | Evidence |
 |---|---|---|
 | [ROS 2 Robot Arm](https://github.com/nlmehmet/ros2-robot-arm) | Six-axis reference model, ROS 2 Humble, Gazebo Fortress, STM32 transport | [Headless simulation and virtual serial CI](https://github.com/nlmehmet/ros2-robot-arm/actions/runs/46489065781); integrated on main, physical acceptance pending |
 | [Cart-Pole Balance Control](https://github.com/nlmehmet/cartpole-balance-control) | Nonlinear dynamics, RK4, PD and LQR, sampled trajectories | [Numerical CI](https://github.com/nlmehmet/cartpole-balance-control/actions/runs/46373899223), existing plots and animation |
-| [ROS 2 Cart-Pole](https://github.com/nlmehmet/ros2-cartpole-control) | ROS 2 Jazzy, simulation, LQR/PID, CSV telemetry | [Integration CI](https://github.com/nlmehmet/ros2-cartpole-control/actions/runs/46373630909) |
+| [ROS 2 Cart-Pole](https://github.com/nlmehmet/ros2-cartpole-control) | ROS 2 Jazzy, simulation, LQR/PID, CSV telemetry | [Integration CI](https://github.com/nlmehmet/ros2-cartpole-control/actions/runs/46500367530) |
 | [CNN Image Classifier](https://github.com/nlmehmet/cnn-image-classifier) | PyTorch, CIFAR-10, validation-based checkpoint selection | [Three-seed study](https://github.com/nlmehmet/cnn-image-classifier/actions/runs/46492751718), 15 epochs per seed; mean held-out test accuracy 81.45% |
 | [Pomodoro AI Pratik](https://github.com/nlmehmet/pomodoro-ai-pratik) | FastAPI, React, SQLite persistence | [API and browser verification](https://github.com/nlmehmet/pomodoro-ai-pratik/actions/runs/46492663316) |
 | [CyberPulse](https://github.com/nlmehmet/cyperpulse) | Defensive analytics, Flask, pandas, anomaly scoring | [Offline validation](https://github.com/nlmehmet/cyperpulse/actions/runs/46382932861); live integrations unverified |
@@ -33,6 +35,10 @@ CyberPulse — archived dashboard image, not independently verified live operati
 [![Actual tested Pomodoro desktop UI](https://raw.githubusercontent.com/nlmehmet/pomodoro-ai-pratik/4ca48d37df0cd98ea17fc31cac7285fd91a08cd2/docs/media/pomodoro-1200.png)](https://github.com/nlmehmet/pomodoro-ai-pratik)
 
 Pomodoro browser regression with disposable synthetic tasks. [Mobile screenshot](https://raw.githubusercontent.com/nlmehmet/pomodoro-ai-pratik/4ca48d37df0cd98ea17fc31cac7285fd91a08cd2/docs/media/pomodoro-390.png).
+
+[![ROS 2 Cart-Pole measured telemetry](https://raw.githubusercontent.com/nlmehmet/ros2-cartpole-control/c9829d978c0a9b1c3e686006483fad64df388ce0/docs/media/lqr.gif)](https://github.com/nlmehmet/ros2-cartpole-control)
+
+80-frame animation from 654 original LQR simulation samples; not physical hardware.
 
 ## Technical toolkit
 
