@@ -26,6 +26,12 @@ For one simulated target, the largest final joint error was **0.004429 rad** (ab
 
 [Integration run](https://github.com/nlmehmet/ros2-robot-arm/actions/runs/46478676562) · [Joint feedback animation](https://raw.githubusercontent.com/nlmehmet/ros2-robot-arm/83a9b1ed2b408ff23b5e14008d2b51ef307a0861/docs/media/stm32-joint-feedback.gif)
 
+### UAV simulation
+
+[**Quadrotor stand lab**](https://github.com/nlmehmet/uav-ros2-fortress) · How closely does Gazebo match a spring model? ROS 2 tracks a simulated quadrotor constrained to a vertical stand. The model predicts a resting height of **0.65475 m**. The automated check allows **10 mm** of error. This experiment covers passive motion on the stand. The rotors are visual only.
+
+[**UAV Search Planner**](https://github.com/nlmehmet/uav-search-planner) · A separate [animated grid simulation](https://github.com/nlmehmet/uav-search-planner/blob/main/results/search_demo.gif) explores how multiple agents search under uncertainty in a civilian rescue scenario.
+
 ## Control systems
 
 | [Cart-pole dynamics](https://github.com/nlmehmet/cartpole-balance-control) | [ROS 2 cart-pole](https://github.com/nlmehmet/ros2-cartpole-control) |
@@ -43,7 +49,6 @@ For one simulated target, the largest final joint error was **0.004429 rad** (ab
 
 - [Focus / Flow](https://github.com/nlmehmet/pomodoro-ai-pratik) combines a React timer with FastAPI and SQLite. [Browser tests](https://github.com/nlmehmet/pomodoro-ai-pratik/actions/runs/46492663316) cover task completion and persistence after reload.
 - [CyberPulse](https://github.com/nlmehmet/cyperpulse) displays anomaly scores in Flask. [Offline checks](https://github.com/nlmehmet/cyperpulse/actions/runs/46382932861) cover local processing. Live integrations remain unverified.
-- [UAV Search Planner](https://github.com/nlmehmet/uav-search-planner) explores civilian search planning with synthetic data. Field validation remains open.
 
 ## Türkçe
 
