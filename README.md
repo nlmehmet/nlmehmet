@@ -8,6 +8,20 @@ I study Robotics and Artificial Intelligence at Bursa Uludağ University in Tür
 
 ## Robotics
 
+### [AEROLAB](https://github.com/nlmehmet/uav-ros2-fortress/tree/3879134e8df86b52eade3f209a7c758137164c55) · UAV sensor experiments in progress
+
+**Can a sensor report every sample and still give the wrong height?** In Gazebo Fortress, I compare the position of a quadrotor on a vertical test stand with height estimates from a simulated barometer. I pair readings by simulation time and replay the ROS 2 data with controlled changes.
+
+| Replay | Matched pairs | Observation |
+| --- | ---: | --- |
+| Original recording | 80 | Simulation timestamps were 40 ms apart |
+| One pressure reading removed | 79 | The gap doubled to 80 ms |
+| Pressure increased by 0.25 Pa | 80 | Height estimates differed by 20.8 mm |
+
+Counting samples caught the missing reading. Comparing the two height estimates exposed the pressure bias.
+
+[Telemetry experiments](https://github.com/nlmehmet/uav-ros2-fortress/pull/1) · [Sensor timing study](https://github.com/nlmehmet/uav-ros2-fortress/pull/2) · [Reference run](https://github.com/nlmehmet/uav-ros2-fortress/actions/runs/49165354118)
+
 ### [Humanoid locomotion](https://github.com/nlmehmet/humanoid-ros2-humble)
 
 How far can a simulated humanoid travel in 20 steps? I used IMU feedback to control a 20-joint model in Gazebo Fortress. Across three consecutive launches, the robot completed **20 alternating steps per run** and moved **1.764–1.770 m** forward in about 50 simulated seconds. These trials demonstrate slow, quasi-static stepping. Dynamic walking remains an open goal.
@@ -26,12 +40,6 @@ For one simulated target, the largest final joint error was **0.004429 rad** (ab
 
 [Integration run](https://github.com/nlmehmet/ros2-robot-arm/actions/runs/46478676562) · [Joint feedback animation](https://raw.githubusercontent.com/nlmehmet/ros2-robot-arm/83a9b1ed2b408ff23b5e14008d2b51ef307a0861/docs/media/stm32-joint-feedback.gif)
 
-### UAV simulation
-
-[**Quadrotor stand lab**](https://github.com/nlmehmet/uav-ros2-fortress) · How closely does Gazebo match a spring model? ROS 2 tracks a simulated quadrotor constrained to a vertical stand. The model predicts a resting height of **0.65475 m**. The automated check allows **10 mm** of error. This experiment covers passive motion on the stand. The rotors are visual only.
-
-[**UAV Search Planner**](https://github.com/nlmehmet/uav-search-planner) · A separate [animated grid simulation](https://github.com/nlmehmet/uav-search-planner/blob/main/results/search_demo.gif) explores how multiple agents search under uncertainty in a civilian rescue scenario.
-
 ## Control systems
 
 | [Cart-pole dynamics](https://github.com/nlmehmet/cartpole-balance-control) | [ROS 2 cart-pole](https://github.com/nlmehmet/ros2-cartpole-control) |
@@ -47,6 +55,7 @@ For one simulated target, the largest final joint error was **0.004429 rad** (ab
 
 ## Other projects
 
+- [UAV Search Planner](https://github.com/nlmehmet/uav-search-planner) explores civilian search and rescue in an [animated grid simulation](https://github.com/nlmehmet/uav-search-planner/blob/main/results/search_demo.gif).
 - [Focus / Flow](https://github.com/nlmehmet/pomodoro-ai-pratik) combines a React timer with FastAPI and SQLite. [Browser tests](https://github.com/nlmehmet/pomodoro-ai-pratik/actions/runs/46492663316) cover task completion and persistence after reload.
 - [CyberPulse](https://github.com/nlmehmet/cyperpulse) displays anomaly scores in Flask. [Offline checks](https://github.com/nlmehmet/cyperpulse/actions/runs/46382932861) cover local processing. Live integrations remain unverified.
 
