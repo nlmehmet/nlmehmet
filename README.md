@@ -6,9 +6,27 @@ I study Robotics and Artificial Intelligence at Bursa Uludağ University in Tür
 
 [Engineering portfolio](https://nlmehmet.github.io/) · [All repositories](https://github.com/nlmehmet?tab=repositories) · [Türkçe](#türkçe)
 
+[Robot arm](#six-axis-robot-arm) · [AEROLAB](#aerolab) · [Humanoid](#humanoid-locomotion) · [Controls](#control-systems) · [Machine learning](#applied-machine-learning)
+
 ## Robotics
 
-### [AEROLAB](https://github.com/nlmehmet/uav-ros2-fortress/tree/3879134e8df86b52eade3f209a7c758137164c55) · UAV sensor experiments in progress
+### Six-axis robot arm
+
+**ROS 2 Humble · Gazebo Fortress · ros2_control · STM32**
+
+I built a hardware-free demo that turns the base, moves all six joints and returns the arm to zero in eight seconds of simulation time. The [automated test](https://github.com/nlmehmet/ros2-robot-arm/actions/runs/49166679201) opened the Gazebo window and the trajectory controller reported `SUCCEEDED`.
+
+| Arm model in RViz | Gazebo Fortress test session |
+| --- | --- |
+| [![Six-axis arm model in RViz](https://raw.githubusercontent.com/nlmehmet/ros2-robot-arm/932a574bdc82758e7ced904b106f06271e31cd51/docs/media/rviz-reference.png)](https://github.com/nlmehmet/ros2-robot-arm) | [![Gazebo window with reference_arm in the entity tree](media/gazebo-view.png)](media/gazebo-view.png) |
+
+**[Run the demo](https://github.com/nlmehmet/ros2-robot-arm/blob/d1c084528e62325de1b73fab0f3fc08b9404b2d4/docs/quickstart.md#gazebo-window)** · [View the code](https://github.com/nlmehmet/ros2-robot-arm/tree/feature/gazebo-view) · [Watch joint feedback](https://raw.githubusercontent.com/nlmehmet/ros2-robot-arm/83a9b1ed2b408ff23b5e14008d2b51ef307a0861/docs/media/stm32-joint-feedback.gif)
+
+For the graphical demo, check out `feature/gazebo-view` before building. An optional STM32 joystick controls the simulated joints. In a [separate single-target test](https://github.com/nlmehmet/ros2-robot-arm/actions/runs/46478676562), the largest final joint error was **0.004429 rad** (about 0.25°).
+
+### AEROLAB
+
+[UAV sensor experiments](https://github.com/nlmehmet/uav-ros2-fortress/tree/3879134e8df86b52eade3f209a7c758137164c55) · In progress
 
 **Can a sensor report every sample and still give the wrong height?** In Gazebo Fortress, I compare the position of a quadrotor on a vertical test stand with height estimates from a simulated barometer. I pair readings by simulation time and replay the ROS 2 data with controlled changes.
 
@@ -22,23 +40,15 @@ Counting samples caught the missing reading. Comparing the two height estimates 
 
 [Telemetry experiments](https://github.com/nlmehmet/uav-ros2-fortress/pull/1) · [Sensor timing study](https://github.com/nlmehmet/uav-ros2-fortress/pull/2) · [Reference run](https://github.com/nlmehmet/uav-ros2-fortress/actions/runs/49165354118)
 
-### [Humanoid locomotion](https://github.com/nlmehmet/humanoid-ros2-humble)
+### Humanoid locomotion
+
+[ROS 2 humanoid model](https://github.com/nlmehmet/humanoid-ros2-humble)
 
 How far can a simulated humanoid travel in 20 steps? I used IMU feedback to control a 20-joint model in Gazebo Fortress. Across three consecutive launches, the robot completed **20 alternating steps per run** and moved **1.764–1.770 m** forward in about 50 simulated seconds. These trials demonstrate slow, quasi-static stepping. Dynamic walking remains an open goal.
 
 [![Twenty simulated steps in Gazebo Fortress](https://raw.githubusercontent.com/nlmehmet/humanoid-ros2-humble/49c1a88ca873bc21d4157e21ce9ed3ceaf2f62a6/docs/continuous.png)](https://github.com/nlmehmet/humanoid-ros2-humble/blob/main/docs/release.md)
 
 [Read the report](https://github.com/nlmehmet/humanoid-ros2-humble/blob/main/docs/release.md) · [Inspect step measurements](https://github.com/nlmehmet/humanoid-ros2-humble/blob/main/evidence/43bce33/summary.txt) · [Run the simulation](https://github.com/nlmehmet/humanoid-ros2-humble/blob/main/docs/handoff.md)
-
-### [Six-axis robot arm](https://github.com/nlmehmet/ros2-robot-arm)
-
-The arm accepts joystick commands from an STM32 or runs entirely in software. ROS 2 Humble handles trajectory commands and joint feedback. The motors are simulated in Gazebo.
-
-[![Six-axis arm model in RViz](https://raw.githubusercontent.com/nlmehmet/ros2-robot-arm/932a574bdc82758e7ced904b106f06271e31cd51/docs/media/rviz-reference.png)](https://github.com/nlmehmet/ros2-robot-arm)
-
-For one simulated target, the largest final joint error was **0.004429 rad** (about 0.25°).
-
-[Integration run](https://github.com/nlmehmet/ros2-robot-arm/actions/runs/46478676562) · [Joint feedback animation](https://raw.githubusercontent.com/nlmehmet/ros2-robot-arm/83a9b1ed2b408ff23b5e14008d2b51ef307a0861/docs/media/stm32-joint-feedback.gif)
 
 ## Control systems
 
